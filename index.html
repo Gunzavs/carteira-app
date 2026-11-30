@@ -177,7 +177,7 @@ var money=function(n){return n.toLocaleString('pt-BR',{style:'currency',currency
 var css=function(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],MS=MES.map(function(m){return m.slice(0,3)}),WD=['dom','seg','ter','qua','qui','sex','sáb'];
-var CATS={out:['Moradia','Fatura do cartão','Compras online','Alimentação','Transporte','Lazer','Saúde','Educação','Assinaturas','Outros'],in:['Salário','Extra','Vendas','Outros'],inv:['Reserva de emergência','Ações','FIIs','Renda fixa','Cripto','Dinheiro guardado','Outros']};
+var CATS={out:['Moradia','Fatura do cartão','Compras online','Pix','Alimentação','Transporte','Lazer','Saúde','Educação','Assinaturas','Outros'],in:['Salário','Extra','Vendas','Pix','Outros'],inv:['Reserva de emergência','Ações','FIIs','Renda fixa','Cripto','Dinheiro guardado','Outros']};
 var PAL=['#e5e5e5','#4ade80','#fbbf24','#60a5fa','#f472b6','#a78bfa','#fb923c','#737373','#22d3ee','#a3e635'];
 
 function nthBiz(y,m,n){var c=0;for(var d=1;d<=dim(y,m);d++){var w=new Date(y,m,d).getDay();if(w>0&&w<6&&++c===n)return d}return dim(y,m)}
