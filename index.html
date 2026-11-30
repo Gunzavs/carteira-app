@@ -261,7 +261,7 @@ $('ov2').onclick=function(e){if(e.target===$('ov2'))$('ov2').classList.remove('s
 matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(theme==='auto'){applyTheme('auto');render()}});
 $('cpv').onclick=function(){$('pv').onclick()};$('cnx').onclick=function(){$('nx').onclick()};
 $('cal').onclick=function(e){var c=e.target.closest('[data-d]');if(!c)return;var d=+c.dataset.d;S.sel=S.sel===d?0:d;render()};
-var FB={apiKey:"COLE_AQUI",authDomain:"COLE_AQUI",projectId:"COLE_AQUI",appId:"COLE_AQUI"};
+var FB={apiKey:"AIzaSy...",authDomain:"seu-projeto.firebaseapp.com",projectId:"seu-projeto",appId:"1:123...:web:abc..."};
 var fdb=null,uid=null;
 function cloud(){if(!uid||!fdb)return;fdb.doc('users/'+uid).set({D:JSON.stringify(D),P:JSON.stringify(P),t:Date.now()}).catch(function(e){console.error(e)})}
 try{firebase.initializeApp(FB);fdb=firebase.firestore();
