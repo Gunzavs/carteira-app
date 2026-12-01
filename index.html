@@ -126,7 +126,6 @@ h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.18em;text-transform:u
   <div class="panel" id="gpn" hidden style="cursor:pointer"><h2>Metas</h2><div id="gls"></div></div>
   
   <div class="panel"><h2 id="t1"></h2><div class="ch"><canvas id="c1"></canvas></div></div>
-  <div class="panel"><h2>Gastos por categoria</h2><div class="bar" style="margin-bottom:10px"><div class="seg"><button id="gw">Semana</button><button id="gm" class="on">Mês</button></div><div class="nav" id="gnavw"><button id="gpv">‹</button><span id="gwl"></span><button id="gnx">›</button></div></div><div id="gcat"></div></div>
   <div class="panel"><h2>Para onde vai o dinheiro</h2><div class="ch"><canvas id="c2"></canvas></div><div id="cats"></div><div id="kinds"></div></div>
   <div class="panel" id="calp"><div class="ch2"><button class="ib" id="cpv"></button><div id="cm"></div><button class="ib" id="cnx"></button></div><div id="cal"></div><div class="lg" style="margin-top:10px"><span style="color:var(--in)">●</span> recebimento <span style="color:var(--out)">●</span> conta <span style="color:var(--iv)">●</span> investimento</div></div>
   <div class="panel"><div class="bar" style="margin-bottom:10px"><h2 id="ta" style="margin:0">Agenda</h2><button class="wb" id="hbtn" style="margin:0">Histórico</button></div><div class="chips" id="chips"></div><div id="list"></div></div>
@@ -145,7 +144,7 @@ h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.18em;text-transform:u
   <div class="tg"><button class="tb" data-th="dark">Preto</button><button class="tb" data-th="light">Claro</button><button class="tb" data-th="auto">Auto</button></div>
   <label>Senha de acesso</label><div id="pst" style="color:var(--mu);margin-bottom:8px"></div><input id="pw1" type="password" inputmode="numeric" maxlength="6" placeholder="Nova senha numérica (4 a 6 dígitos)" autocomplete="new-password"><button class="save" id="pset" style="margin-top:8px">Ativar senha</button><button class="del" id="prm" hidden>Remover senha</button>
   <label>Conta</label><div id="who" style="color:var(--mu);margin-bottom:8px;word-break:break-all"></div><div id="syn" style="color:var(--mu);margin-bottom:8px;font-size:12px"></div><button class="del" id="lo" style="margin-top:0">Sair da conta</button>
-  <div style="color:var(--mu);font-size:11px;margin-top:14px">Versão 30/11 · com Pix e histórico</div>
+  <div style="color:var(--mu);font-size:11px;margin-top:14px">Versão 01/12 · carteira acompanha os lançamentos</div>
 </div></div>
 
 <div class="ov" id="ov"><div class="sheet">
@@ -193,17 +192,6 @@ function nxt(){var a=[];for(var i=0;i<3;i++){var t=new Date(T.getFullYear(),T.ge
   a.sort(function(x,y){return x.date.localeCompare(y.date)});
   return[a.filter(function(o){return o.e.type==='in'})[0],a.filter(function(o){return o.e.type==='out'})[0]]}
 
-function catPanel(){var w=S.gm==='w',rows=[],lab;
-  if(w){var wk=S.wk||0,t0=new Date(T.getFullYear(),T.getMonth(),T.getDate()-((T.getDay()+6)%7)+7*wk),t1=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+6),a0=ymd(t0.getFullYear(),t0.getMonth(),t0.getDate()),b0=ymd(t1.getFullYear(),t1.getMonth(),t1.getDate());
-    lab=a0.slice(8)+'/'+a0.slice(5,7)+' a '+b0.slice(8)+'/'+b0.slice(5,7)+(wk===0?' (esta semana)':'');
-    for(var k=t0.getFullYear()*12+t0.getMonth();k<=t1.getFullYear()*12+t1.getMonth();k++)occ(Math.floor(k/12),k%12).forEach(function(o){if(o.date>=a0&&o.date<=b0)rows.push(o)})}
-  else if(S.v==='y'){lab='Ano '+S.y;for(var m=0;m<12;m++)rows=rows.concat(occ(S.y,m))}
-  else{lab=MES[S.m]+' '+S.y;rows=occ(S.y,S.m)}
-  var tot={},sum=0;
-  rows.forEach(function(o){if(o.e.type==='out'){tot[o.e.cat]=(tot[o.e.cat]||0)+o.e.value;sum+=o.e.value}});
-  var ks=Object.keys(tot).filter(function(k){return tot[k]>0}).sort(function(x,y){return tot[y]-tot[x]}),mx=ks.length?tot[ks[0]]:0;
-  $('gw').className=w?'on':'';$('gm').className=w?'':'on';$('gnavw').hidden=!w;$('gwl').textContent=w?lab:'';
-  $('gcat').innerHTML='<div class="pm">'+lab+' · total gasto <b>'+money(sum)+'</b></div>'+ks.map(function(k,i){return '<div class="gr"><div class="gh"><span>'+esc(k)+'</span><span><b>'+money(tot[k])+'</b> <small>'+(sum?Math.round(tot[k]/sum*100):0)+'%</small></span></div><div class="gb"><i style="width:'+(mx?tot[k]/mx*100:0)+'%;background:'+PAL[i%PAL.length]+'"></i></div></div>'}).join('')+(ks.length?'':'<div class="empty">Sem gastos neste período.</div>')}
 function scoreAll(){var ty=T.getFullYear(),tm=T.getMonth(),ms=[],cat={},ct=0,paidN=0,billN=0,cl=function(x){return Math.max(0,Math.min(1,x))},pc=function(x){return Math.round(x*100)+'%'};
   for(var k=2;k>=0;k--){var d0=new Date(ty,tm-k,1),a={ti:0,to:0,tv:0,fx:0,y:d0.getFullYear(),m:d0.getMonth()};
     occ(a.y,a.m).forEach(function(o){var v=o.e.value;if(o.e.type==='in')a.ti+=v;else if(o.e.type==='inv')a.tv+=v;else{a.to+=v;cat[o.e.cat]=(cat[o.e.cat]||0)+v;ct+=v;if(o.rep!=='u')a.fx+=v}
@@ -257,10 +245,15 @@ function renderHist(){var L=histAll(),q=$('hq').value.trim().toLowerCase(),rg=$(
   $('hl').innerHTML=ks.map(function(k){var a=g[k],ti=0,to=0;a.forEach(function(o){if(o.e.type==='in')ti+=o.e.value;else if(o.e.type==='out')to+=o.e.value});
     return '<div class="hm"><span>'+MES[+k.slice(5)-1]+' '+k.slice(0,4)+'</span><span>+'+money(ti)+' · −'+money(to)+'</span></div>'+a.map(hrow).join('')}).join('')||'<div class="empty">Nenhuma transação encontrada.</div>'}
 function need(o){return o.rep!=='u'||o.e.cat==='Fatura do cartão'}
-function walletInfo(){if(!W)return null;var ty=T.getFullYear(),tm=T.getMonth(),end=ymd(ty,tm,dim(ty,tm)),now=W.v,pend=0;
+function walletInfo(){if(!W)return null;var ty=T.getFullYear(),tm=T.getMonth(),end=ymd(ty,tm,dim(ty,tm)),ck=W.ts||new Date(W.date+'T23:59:59').getTime(),now=W.v,pend=0;
   for(var k=+W.date.slice(0,4)*12+ +W.date.slice(5,7)-1;k<=ty*12+tm;k++)occ(Math.floor(k/12),k%12).forEach(function(o){
-    if(o.date<=W.date||o.date>end)return;var v=(o.e.type==='in'?1:-1)*o.e.value,done=o.date<=td&&(!need(o)||P[o.key]);
-    if(done)now+=v;else pend+=v});
+    var e=o.e,v=(e.type==='in'?1:-1)*e.value,pk=P[o.key];
+    if(need(o)){
+      if(pk){if(pk===1?(o.date>W.date&&o.date<=td):pk>ck)now+=v}
+      else if(o.date>=W.date&&o.date<=end)pend+=v}
+    else{
+      if(!(o.date>W.date||(o.date===W.date&&e.id>ck)))return;
+      if(o.date<=td)now+=v;else if(o.date<=end)pend+=v}});
   return{now:now,pend:pend,proj:now+pend}}
 function render(){
   var pk=S.v+S.y+S.m;if(pk!==S.pk){S.pk=pk;S.sel=0}
@@ -295,7 +288,7 @@ function render(){
   $('cats').innerHTML=ks.length?ks.map(function(k,i){return '<div class="cl"><span style="color:'+PAL[i%PAL.length]+'">●</span><span class="cn">'+esc(k)+'</span><span class="cp">'+Math.round(tot[k]/sum*100)+'%</span><b>'+money(tot[k])+'</b></div>'}).join(''):'<div class="empty">Sem saídas neste período.</div>';
   var sk=scoreAll(),scol=sk?(sk.pts>=75?'var(--in)':sk.pts>=50?'var(--iv)':'var(--out)'):'';
   $('sc').innerHTML=sk?'<div class="big"><b style="color:'+scol+'">'+sk.pts+'</b><small style="color:var(--mu)">/100</small><span style="margin-left:auto;font-size:22px;font-weight:700;color:'+scol+'">'+sk.g+' · '+sk.rk+'</span></div><div class="sbar"><i style="width:'+sk.pts+'%;background:'+scol+'"></i></div><div style="font-weight:600">'+sk.vd+'</div><div class="pm" style="margin:2px 0 8px">'+sk.sub+' · '+sk.tr+'</div>'+sk.it.map(function(x){return '<div class="it"><span>'+x[0]+' · '+x[3]+'</span><span>'+Math.round(x[1])+'/'+x[2]+'</span></div>'}).join('')+(sk.good.length?'<div style="margin:14px 0 4px;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em">O que você fez bem</div><ul class="tips">'+sk.good.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')+(sk.tips.length?'<div style="margin:14px 0 4px;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em">O que precisa mudar</div><ul class="tips">'+sk.tips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')+'<div class="pm" style="margin-top:8px">Nota por regras, não é consultoria. Olha seus últimos 3 meses: guardar 30%, investir 10%, fixos até 50%, contas pagas em dia e controle.</div>':'<div class="empty">Cadastre seu salário e seus gastos para receber sua nota.</div>';
-  $('scb').textContent=sk?sk.pts+' · '+sk.g:'Nota';$('scb').style.color=sk?scol:'var(--mu)';$('scb').style.borderColor=sk?scol:'var(--bd)';renderGoals();catPanel();if($('ovh').classList.contains('show'))renderHist();
+  $('scb').textContent=sk?sk.pts+' · '+sk.g:'Nota';$('scb').style.color=sk?scol:'var(--mu)';$('scb').style.borderColor=sk?scol:'var(--bd)';renderGoals();if($('ovh').classList.contains('show'))renderHist();
   var KD=[['m','Recorrentes','#60a5fa'],['p','Parcelados','#a78bfa'],['u','Avulsos','#737373']];
   $('kinds').innerHTML=to?'<div class="sb">'+KD.map(function(k){return '<i style="flex:'+kd[k[0]]+';background:'+k[2]+'"></i>'}).join('')+'</div><div class="lg">'+KD.map(function(k){return '<span style="color:'+k[2]+'">●</span> '+k[1]+' <b>'+money(kd[k[0]])+'</b>'}).join('')+'</div>':'';
   // chips
@@ -351,7 +344,7 @@ $('sv').onclick=function(){
   $('ov').classList.remove('show');render()};
 $('dl').onclick=function(){if(ed&&confirm('Apagar este lançamento (e todas as repetições dele)?')){D=D.filter(function(x){return x.id!==ed.id});store();$('ov').classList.remove('show');render()}};
 $('list').onclick=function(e){if(e.target.closest('#tgl')){S.open=!S.open;render();return}var k=e.target.closest('[data-k]');
-  if(k){var key=k.dataset.k;if(P[key])delete P[key];else P[key]=1;store();render();return}
+  if(k){var key=k.dataset.k;if(P[key])delete P[key];else P[key]=Date.now();store();render();return}
   var m=e.target.closest('[data-e]');if(m)openForm(D.filter(function(x){return String(x.id)===m.dataset.e})[0])};
 $('chips').onclick=function(e){var p=e.target.dataset&&e.target.dataset.p;if(p==null)return;
   openForm(p==='0'?{type:'in',cat:'Salário',desc:'Salário',rep:'m',du:5,date:ymd(S.y,S.m,1)}:p==='1'?{type:'in',cat:'Salário',desc:'Adiantamento',rep:'m',date:ymd(S.y,S.m,20)}:{type:'out',cat:'Fatura do cartão',desc:'Fatura do cartão',rep:'u',date:ymd(S.y,S.m,10)})};
@@ -366,7 +359,7 @@ $('ov2').onclick=function(e){if(e.target===$('ov2'))$('ov2').classList.remove('s
 matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(theme==='auto'){applyTheme('auto');render()}});
 $('wl').onclick=function(e){if(!e.target.closest('button'))return;$('wv').value=bk(W?W.v:0);$('wd').value=td;$('ovw').classList.add('show');setTimeout(function(){$('wv').focus()},50)};
 $('ovw').onclick=function(e){if(e.target===$('ovw'))$('ovw').classList.remove('show')};
-$('wsv').onclick=function(){var v=pn($('wv').value);if(isNaN(v)){$('wv').focus();return}W={v:v,date:$('wd').value||td};store();$('ovw').classList.remove('show');render()};
+$('wsv').onclick=function(){var v=pn($('wv').value);if(isNaN(v)){$('wv').focus();return}W={v:v,date:$('wd').value||td,ts:Date.now()};store();$('ovw').classList.remove('show');render()};
 $('scb').onclick=function(){$('ovs').classList.add('show')};$('ovs').onclick=function(e){if(e.target===$('ovs'))$('ovs').classList.remove('show')};
 function saveGoals(){try{localStorage.setItem('carteira:goals',JSON.stringify(GL))}catch(e){}store()}
 $('gbtn').onclick=function(){$('gvl').value='0,00';$('gdt').value=ymd(T.getFullYear(),11,31);$('ovg').classList.add('show')};
@@ -389,8 +382,6 @@ $('ovh').onclick=function(e){if(e.target===$('ovh'))$('ovh').classList.remove('s
 $('hq').oninput=function(){renderHist()};$('hr').onchange=function(){renderHist()};
 $('htp').onclick=function(e){var t=e.target.dataset&&e.target.dataset.t;if(!t)return;HT=t;[].forEach.call($('htp').children,function(b){b.className=b.dataset.t===t?'on':''});renderHist()};
 $('hl').onclick=function(e){var m=e.target.closest('[data-e]');if(m)openForm(D.filter(function(x){return String(x.id)===m.dataset.e})[0])};
-$('gw').onclick=function(){S.gm='w';render()};$('gm').onclick=function(){S.gm='m';render()};
-$('gpv').onclick=function(){S.wk=(S.wk||0)-1;render()};$('gnx').onclick=function(){S.wk=(S.wk||0)+1;render()};
 function pinGet(){try{return JSON.parse(localStorage.getItem('carteira:pin')||'null')}catch(e){return null}}
 function hashPw(pw,salt){var t=salt+':'+pw;if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(h){return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});return Promise.resolve(btoa(unescape(encodeURIComponent(t))))}
 function updPin(){var p=pinGet();$('pst').textContent=p?'Senha ativada: pedida toda vez que você abrir o app.':'Sem senha.';$('prm').hidden=!p;$('pset').textContent=p?'Trocar senha':'Ativar senha'}
