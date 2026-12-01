@@ -144,7 +144,7 @@ h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.18em;text-transform:u
   <div class="tg"><button class="tb" data-th="dark">Preto</button><button class="tb" data-th="light">Claro</button><button class="tb" data-th="auto">Auto</button></div>
   <label>Senha de acesso</label><div id="pst" style="color:var(--mu);margin-bottom:8px"></div><input id="pw1" type="password" inputmode="numeric" maxlength="6" placeholder="Nova senha numérica (4 a 6 dígitos)" autocomplete="new-password"><button class="save" id="pset" style="margin-top:8px">Ativar senha</button><button class="del" id="prm" hidden>Remover senha</button>
   <label>Conta</label><div id="who" style="color:var(--mu);margin-bottom:8px;word-break:break-all"></div><div id="syn" style="color:var(--mu);margin-bottom:8px;font-size:12px"></div><button class="del" id="lo" style="margin-top:0">Sair da conta</button>
-  <div style="color:var(--mu);font-size:11px;margin-top:14px">Versão 01/12 · carteira acompanha os lançamentos</div>
+  <div style="color:var(--mu);font-size:11px;margin-top:14px">Versão 01/12 · carteira v2</div>
 </div></div>
 
 <div class="ov" id="ov"><div class="sheet">
@@ -245,7 +245,7 @@ function renderHist(){var L=histAll(),q=$('hq').value.trim().toLowerCase(),rg=$(
   $('hl').innerHTML=ks.map(function(k){var a=g[k],ti=0,to=0;a.forEach(function(o){if(o.e.type==='in')ti+=o.e.value;else if(o.e.type==='out')to+=o.e.value});
     return '<div class="hm"><span>'+MES[+k.slice(5)-1]+' '+k.slice(0,4)+'</span><span>+'+money(ti)+' · −'+money(to)+'</span></div>'+a.map(hrow).join('')}).join('')||'<div class="empty">Nenhuma transação encontrada.</div>'}
 function need(o){return o.rep!=='u'||o.e.cat==='Fatura do cartão'}
-function walletInfo(){if(!W)return null;var ty=T.getFullYear(),tm=T.getMonth(),end=ymd(ty,tm,dim(ty,tm)),ck=W.ts||new Date(W.date+'T23:59:59').getTime(),now=W.v,pend=0;
+function walletInfo(){if(!W)return null;var ty=T.getFullYear(),tm=T.getMonth(),end=ymd(ty,tm,dim(ty,tm)),ck=W.ts||new Date(W.date+'T00:00:00').getTime(),now=W.v,pend=0;
   for(var k=+W.date.slice(0,4)*12+ +W.date.slice(5,7)-1;k<=ty*12+tm;k++)occ(Math.floor(k/12),k%12).forEach(function(o){
     var e=o.e,v=(e.type==='in'?1:-1)*e.value,pk=P[o.key];
     if(need(o)){
